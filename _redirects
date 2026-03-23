@@ -1,0 +1,6 @@
+# Cloudflare Pages 配置
+
+# SPA 重定向规则（如果需要）
+# /index.html 200
+# 所有路由回退到 index.html
+# * /index.html 200

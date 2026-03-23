@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>AI Story Generator - Create Unique Stories with AI</title>
+    <meta name="description" content="Free AI Story Generator - Create unique stories in seconds. Choose from Fantasy, Sci-Fi, Romance, Mystery, Horror, Adventure genres. No login required.">
+    <meta name="keywords" content="AI story generator, story writer, AI writing, creative writing, fantasy story, sci-fi story, romance story, mystery story, horror story, AI narrative generator">
+    <meta name="author" content="AI Story Generator">
+    <meta name="robots" content="index, follow">
+    <!-- <link rel="canonical" href="https://your-domain.com/"> -->
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Story Generator - Create Unique Stories with AI">
+    <meta property="og:description" content="Free AI-powered story generator. Create unique stories in seconds. Choose genres, lengths, and tones.">
+    <!-- Optional: Add your domain and OG image after deployment (1200x630px recommended) -->
+    <!-- <meta property="og:url" content="https://your-domain.com/"> -->
+    <!-- <meta property="og:image" content="https://your-domain.com/og-image.jpg"> -->
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Story Generator">
+    <meta name="twitter:description" content="Free AI-powered story generator. Create unique stories in seconds.">
+    <!-- Optional: Add your Twitter image after deployment -->
+    <!-- <meta name="twitter:url" content="https://your-domain.com/"> -->
+    <!-- <meta name="twitter:image" content="https://your-domain.com/og-image.jpg"> -->
+    
+    <!-- Language Alternates (Hreflang) - Uncomment after you have a domain -->
+    <!--
+    <link rel="alternate" hreflang="en" href="https://your-domain.com/">
+    <link rel="alternate" hreflang="zh" href="https://your-domain.com/?lang=zh">
+    <link rel="alternate" hreflang="x-default" href="https://your-domain.com/">
+    -->
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Story Generator",
+        "description": "Free AI-powered tool to generate unique stories in multiple genres and tones",
+        "applicationCategory": "CreativeWorkApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "AI-powered story generation",
+            "8 language support",
+            "Multiple genres (Fantasy, Sci-Fi, Romance, Mystery, Horror, Adventure)",
+            "Customizable story length",
+            "Tone selection (Neutral, Humorous, Dramatic, Dark, Wholesome)",
+            "No login required"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "AI Story Generator"
+        }
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Language Selector */
+        .lang-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .lang-selector select {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lang-selector select:focus {
+            outline: none;
+            border-color: #00d9ff;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d9ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        
+        .main-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00d9ff;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .btn-generate {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d9ff, #a855f7);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.4);
+        }
+        
+        .btn-generate:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .result-title {
+            font-size: 1.2rem;
+            color: #00d9ff;
+        }
+        
+        .btn-copy {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-copy:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .story-output {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            color: #e2e8f0;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #00d9ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .tips {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid #a855f7;
+        }
+        
+        .tips h3 {
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+        
+        .tips ul {
+            list-style: none;
+            color: #94a3b8;
+        }
+        
+        .tips li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .tips li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #a855f7;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .main-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="lang-selector">
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+            <option value="en">🇺🇸 English</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="pt">🇧🇷 Português</option>
+            <option value="ko">🇰🇷 한국어</option>
+        </select>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1 data-i18n="title">AI Story Generator</h1>
+            <p class="subtitle" data-i18n="subtitle">Create unique stories with artificial intelligence - Free & No login required</p>
+        </header>
+        
+        <div class="main-card">
+            <div class="form-group">
+                <label for="prompt" data-i18n="promptLabel">What kind of story do you want?</label>
+                <textarea id="prompt" data-i18n-placeholder="promptPlaceholder" placeholder="Example: A brave knight must rescue a princess from a dragon, but the dragon turns out to be her friend..."></textarea>
+            </div>
+            
+            <div class="options-grid">
+                <div class="form-group">
+                    <label for="genre" data-i18n="genre">Genre</label>
+                    <select id="genre">
+                        <option value="fantasy" data-i18n="fantasy">Fantasy</option>
+                        <option value="scifi" data-i18n="scifi">Science Fiction</option>
+                        <option value="romance" data-i18n="romance">Romance</option>
+                        <option value="mystery" data-i18n="mystery">Mystery</option>
+                        <option value="horror" data-i18n="horror">Horror</option>
+                        <option value="adventure" data-i18n="adventure">Adventure</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="length" data-i18n="length">Story Length</label>
+                    <select id="length">
+                        <option value="short" data-i18n="short">Short (100-200 words)</option>
+                        <option value="medium" selected data-i18n="medium">Medium (300-500 words)</option>
+                        <option value="long" data-i18n="long">Long (700-1000 words)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tone" data-i18n="tone">Tone</label>
+                    <select id="tone">
+                        <option value="neutral" data-i18n="neutral">Neutral</option>
+                        <option value="humorous" data-i18n="humorous">Humorous</option>
+                        <option value="dramatic" data-i18n="dramatic">Dramatic</option>
+                        <option value="dark" data-i18n="dark">Dark</option>
+                        <option value="wholesome" data-i18n="wholesome">Wholesome</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn-generate" onclick="generateStory()" data-i18n="generateBtn">Generate Story ✨</button>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p data-i18n="loading">Creating your story...</p>
+            </div>
+            
+            <div class="result-section" id="result">
+                <div class="result-header">
+                    <span class="result-title" data-i18n="resultTitle">Your Story</span>
+                    <button class="btn-copy" onclick="copyStory()" data-i18n="copyBtn">Copy</button>
+                </div>
+                <div class="story-output" id="storyOutput"></div>
+            </div>
+        </div>
+        
+        <div class="tips">
+            <h3 data-i18n="tipsTitle">💡 Tips for better stories</h3>
+            <ul>
+                <li data-i18n="tip1">Be specific about characters, setting, and plot</li>
+                <li data-i18n="tip2">Include emotions or conflicts you want to explore</li>
+                <li data-i18n="tip3">Try different genres and tones for variety</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p data-i18n="footer">Made with ❤️ for storytellers everywhere</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Multi-language translations
+        const translations = {
+            en: {
+                title: "AI Story Generator",
+                subtitle: "Create unique stories with artificial intelligence - Free & No login required",
+                promptLabel: "What kind of story do you want?",
+                promptPlaceholder: "Example: A brave knight must rescue a princess from a dragon, but the dragon turns out to be her friend...",
+                genre: "Genre",
+                fantasy: "Fantasy",
+                scifi: "Science Fiction",
+                romance: "Romance",
+                mystery: "Mystery",
+                horror: "Horror",
+                adventure: "Adventure",
+                length: "Story Length",
+                short: "Short (100-200 words)",
+                medium: "Medium (300-500 words)",
+                long: "Long (700-1000 words)",
+                tone: "Tone",
+                neutral: "Neutral",
+                humorous: "Humorous",
+                dramatic: "Dramatic",
+                dark: "Dark",
+                wholesome: "Wholesome",
+                generateBtn: "Generate Story ✨",
+                loading: "Creating your story...",
+                resultTitle: "Your Story",
+                copyBtn: "Copy",
+                copied: "Copied!",
+                tipsTitle: "💡 Tips for better stories",
+                tip1: "Be specific about characters, setting, and plot",
+                tip2: "Include emotions or conflicts you want to explore",
+                tip3: "Try different genres and tones for variety",
+                footer: "Made with ❤️ for storytellers everywhere",
+                alertPrompt: "Please enter a story prompt!",
+                demoStory: `Once upon a time, in a realm far beyond the mountains of Evermore, there lived a young knight named Aria. She was not like the other knights who wore shining armor and carried heavy swords - Aria wielded only her wits and a small wooden staff gifted by the village elder.
+
+The kingdom had been thrown into chaos. The ancient dragon Solara, who had protected the land for centuries, had suddenly turned hostile. Towns burned, villages fled, and the king sat powerless in his throne room.
+
+But Aria knew something the others didn't. She had discovered an old scroll revealing that Solara wasn't evil - she was protecting something. The dragon's eyes, once golden and wise, had turned a sinister red because of a dark crystal embedded in her heart.
+
+Armed with this knowledge, Aria ventured alone to the dragon's lair. Instead of her sword, she carried something unexpected: a basket of her grandmother's famous honey cakes.
+
+"Why have you come, little human?" Solara's voice shook the cavern.
+
+"I've brought you something," Aria said calmly, placing the basket before the massive beast. "And I think we need to talk."
+
+The dragon paused, sniffing the air. For the first time in months, something other than rage stirred within her...
+
+[This is a demo story. Connect to an AI API to generate custom stories based on your prompts.]`
+            },
+            zh: {
+                title: "AI 故事生成器",
+                subtitle: "用人工智能创作独特故事 - 免费无需登录",
+                promptLabel: "你想要什么类型的故事？",
+                promptPlaceholder: "例如：一位勇敢的骑士必须从巨龙手中拯救公主，但原来巨龙是公主的朋友...",
+                genre: "类型",
+                fantasy: "奇幻",
+                scifi: "科幻",
+                romance: "浪漫",
+                mystery: "悬疑",
+                horror: "恐怖",
+                adventure: "冒险",
+                length: "故事长度",
+                short: "短篇 (100-200词)",
+                medium: "中篇 (300-500词)",
+                long: "长篇 (700-1000词)",
+                tone: "风格",
+                neutral: "中性",
+                humorous: "幽默",
+                dramatic: "戏剧性",
+                dark: "暗黑",
+                wholesome: "温馨",
+                generateBtn: "生成故事 ✨",
+                loading: "正在创作你的故事...",
+                resultTitle: "你的故事",
+                copyBtn: "复制",
+                copied: "已复制！",
+                tipsTitle: "💡 写出更好故事的技巧",
+                tip1: "对角色、背景和情节具体描述",
+                tip2: "加入你想探索的情感或冲突",
+                tip3: "尝试不同的类型和风格以增加多样性",
+                footer: "用心为创作者打造",
+                alertPrompt: "请输入故事提示词！",
+                demoStory: `从前，在遥远的埃弗莫尔山脉之外，有一个年轻的骑士名叫艾莉亚。她不像其他穿戴闪亮盔甲、携带重剑的骑士——艾莉亚只凭借她的智慧和村长赠送的一根小木杖。
+
+王国陷入了混乱。守护了这片土地数百年的古老巨龙索拉娜突然变得敌对。城镇燃烧，村庄逃亡，国王无力地坐在他的王座上。
+
+但艾莉亚知道别人不知道的事。她发现了一份古老的卷轴，揭示索拉娜并非邪恶——她是在保护什么。巨龙的眼睛曾经是金色的智慧之光，如今却因嵌在她心脏中的一颗黑暗水晶而变成了邪恶的红色。
+
+带着这个知识，艾莉亚独自前往巨龙的巢穴。她没有带剑，而是带了一个意想不到的东西：一篮子奶奶著名的蜂蜜蛋糕。
+
+"你这个小人类来干什么？"索拉娜的声音震动了洞穴。
+
+"我给你带了点东西，"艾莉亚平静地说，把篮子放在巨兽面前。"我觉得我们需要谈谈。"
+
+巨龙停下来嗅了嗅空气。几个月来第一次，除了愤怒之外，还有其他东西在她心中涌动...
+
+[这是一个演示故事。连接到 AI API 以根据您的提示生成定制故事。]`
+            },
+            es: {
+                title: "Generador de Historias IA",
+                subtitle: "Crea historias únicas con inteligencia artificial - Gratis y sin registro",
+                promptLabel: "¿Qué tipo de historia quieres?",
+                promptPlaceholder: "Ejemplo: Un valiente caballero debe rescatar a una princesa de un dragón, pero el dragón resulta ser su amigo...",
+                genre: "Género",
+                fantasy: "Fantasía",
+                scifi: "Ciencia Ficción",
+                romance: "Romance",
+                mystery: "Misterio",
+                horror: "Terror",
+                adventure: "Aventura",
+                length: "Longitud",
+                short: "Corta (100-200 palabras)",
+                medium: "Media (300-500 palabras)",
+                long: "Larga (700-1000 palabras)",
+                tone: "Tono",
+                neutral: "Neutral",
+                humorous: "Humorístico",
+                dramatic: "Dramático",
+                dark: "Oscuro",
+                wholesome: "Conmovedor",
+                generateBtn: "Generar Historia ✨",
+                loading: "Creando tu historia...",
+                resultTitle: "Tu Historia",
+                copyBtn: "Copiar",
+                copied: "¡Copiado!",
+                tipsTitle: "💡 Consejos para mejores historias",
+                tip1: "Sé específico sobre personajes, escenario y trama",
+                tip2: "Incluye emociones o conflictos que quieras explorar",
+                tip3: "Prueba diferentes géneros y tonos",
+                footer: "Hecho con ❤️ para narradores",
+                alertPrompt: "¡Por favor ingresa una idea!",
+                demoStory: "[Historia de demostración en español]"
+            },
+            fr: {
+                title: "Générateur d'Histoires IA",
+                subtitle: "Créez des histoires uniques avec l'IA - Gratuit et sans inscription",
+                promptLabel: "Quel type d'histoire voulez-vous?",
+                promptPlaceholder: "Exemple: Un brave chevalier doit secourir une princesse d'un dragon, mais le dragon s'avère être son ami...",
+                genre: "Genre",
+                fantasy: "Fantaisie",
+                scifi: "Science-Fiction",
+                romance: "Romance",
+                mystery: "Mystère",
+                horror: "Horreur",
+                adventure: "Aventure",
+                length: "Longueur",
+                short: "Courte (100-200 mots)",
+                medium: "Moyenne (300-500 mots)",
+                long: "Longue (700-1000 mots)",
+                tone: "Ton",
+                neutral: "Neutre",
+                humorous: "Humistique",
+                dramatic: "Dramatique",
+                dark: "Sombre",
+                wholesome: "Emouvant",
+                generateBtn: "Générer ✨",
+                loading: "Création de votre histoire...",
+                resultTitle: "Votre Histoire",
+                copyBtn: "Copier",
+                copied: "Copié!",
+                tipsTitle: "💡 Conseils",
+                tip1: "Soyez précis sur les personnages",
+                tip2: "Incluez des émotions",
+                tip3: "Essayez différents genres",
+                footer: "Fait avec ❤️",
+                alertPrompt: "Entrez une idée!",
+                demoStory: "[Histoire de démonstration en français]"
+            },
+            de: {
+                title: "KI Geschichtengenerator",
+                subtitle: "Erstellen Sie einzigartige Geschichten mit KI - Kostenlos",
+                promptLabel: "Was für eine Geschichte möchten Sie?",
+                promptPlaceholder: "Beispiel: Ein mutiger Ritter muss eine Prinzessin vor einem Drachen retten...",
+                genre: "Genre",
+                fantasy: "Fantasy",
+                scifi: "Science-Fiction",
+                romance: "Romantik",
+                mystery: "Mystery",
+                horror: "Horror",
+                adventure: "Abenteuer",
+                length: "Länge",
+                short: "Kurz (100-200 Wörter)",
+                medium: "Mittel (300-500 Wörter)",
+                long: "Lang (700-1000 Wörter)",
+                tone: "Ton",
+                neutral: "Neutral",
+                humorous: "Humorvoll",
+                dramatic: "Dramatisch",
+                dark: "Düster",
+                wholesome: "Herzerwärmend",
+                generateBtn: "Generieren ✨",
+                loading: "Geschichte wird erstellt...",
+                resultTitle: "Ihre Geschichte",
+                copyBtn: "Kopieren",
+                copied: "Kopiert!",
+                tipsTitle: "💡 Tipps",
+                tip1: "Seien Sie spezifisch",
+                tip2: "Fügen Sie Emotionen hinzu",
+                tip3: "Probieren Sie verschiedene Genres",
+                footer: "Mit ❤️ gemacht",
+                alertPrompt: "Bitte Eingabe!",
+                demoStory: "[Demo-Geschichte auf Deutsch]"
+            },
+            ja: {
+                title: "AI ストーリー生成器",
+                subtitle: "AIでユニークな物語を作成 - 無料・ログイン不要",
+                promptLabel: "どのような物語を作りますか？",
+                promptPlaceholder: "例：勇敢な騎士が龍から姫を救出するが、龍は実は姫の友達だった...",
+                genre: "ジャンル",
+                fantasy: "ファンタジー",
+                scifi: "SF",
+                romance: "ロマンス",
+                mystery: "ミステリー",
+                horror: "ホラー",
+                adventure: "冒険",
+                length: "長さ",
+                short: "短編 (100-200語)",
+                medium: "中編 (300-500語)",
+                long: "長編 (700-1000語)",
+                tone: "トーン",
+                neutral: "中立",
+                humorous: "ユーモア",
+                dramatic: "ドラマチック",
+                dark: "ダーク",
+                wholesome: "温かい",
+                generateBtn: "生成する ✨",
+                loading: "物語を作成中...",
+                resultTitle: "あなたの物語",
+                copyBtn: "コピー",
+                copied: "コピー完了！",
+                tipsTitle: "💡 ヒント",
+                tip1: "キャラクターや設定を具体的に",
+                tip2: "感情や衝突を含めましょう",
+                tip3: "異なるジャンル试试",
+                footer: "❤️ を込めて作成",
+                alertPrompt: "プロンプトを入力してください",
+                demoStory: "[日本語デモストーリー]"
+            },
+            pt: {
+                title: "Gerador de Histórias IA",
+                subtitle: "Crie histórias únicas com IA - Grátis e sem login",
+                promptLabel: "Que tipo de história você quer?",
+                promptPlaceholder: "Exemplo: Um cavaleiro corajoso deve rescatar uma princesa de um dragão...",
+                genre: "Gênero",
+                fantasy: "Fantasia",
+                scifi: "Ficção Científica",
+                romance: "Romance",
+                mystery: "Mistério",
+                horror: "Terror",
+                adventure: "Aventura",
+                length: "Tamanho",
+                short: "Curto (100-200 palavras)",
+                medium: "Médio (300-500 palavras)",
+                long: "Longo (700-1000 palavras)",
+                tone: "Tom",
+                neutral: "Neutro",
+                humorous: "Humorístico",
+                dramatic: "Dramático",
+                dark: "Sombrio",
+                wholesome: "Comovente",
+                generateBtn: "Gerar História ✨",
+                loading: "Criando sua história...",
+                resultTitle: "Sua História",
+                copyBtn: "Copiar",
+                copied: "Copiado!",
+                tipsTitle: "💡 Dicas",
+                tip1: "Seja específico sobre personagens",
+                tip2: "Inclua emoções",
+                tip3: "Experimente diferentes gêneros",
+                footer: "Feito com ❤️",
+                alertPrompt: "Por favor, insira uma ideia!",
+                demoStory: "[História de demonstração em português]"
+            },
+            ko: {
+                title: "AI 이야기 생성기",
+                subtitle: "AI로 고유한 이야기 만들기 - 무료 로그인 불필요",
+                promptLabel: "어떤 종류의 이야기를 원하세요?",
+                promptPlaceholder: "예: 용감한 기사가 용에게서 공주를 구해야 하지만, 용이 공주의 친구라는 것이 밝혀진다...",
+                genre: "장르",
+                fantasy: "판타지",
+                scifi: "SF",
+                romance: "로맨스",
+                mystery: "미스터리",
+                horror: "호러",
+                adventure: "모험",
+                length: "길이",
+                short: "단편 (100-200단어)",
+                medium: "중편 (300-500단어)",
+                long: "장편 (700-1000단어)",
+                tone: "어조",
+                neutral: "중립",
+                humorous: "유머",
+                dramatic: "드라마",
+                dark: "어두운",
+                wholesome: "따뜻한",
+                generateBtn: "이야기 생성 ✨",
+                loading: "이야기 작성 중...",
+                resultTitle: "당신의 이야기",
+                copyBtn: "복사",
+                copied: "복사됨!",
+                tipsTitle: "💡 팁",
+                tip1: "캐릭터와 배경을 구체적으로",
+                tip2: "감정이나 갈등을 포함하세요",
+                tip3: "다른 장르와 어조 시도",
+                footer: "❤️ Storytellers를 위해 제작",
+                alertPrompt: "프롬프트를 입력하세요!",
+                demoStory: "[한국어 데모 이야기]"
+            }
+        };
+
+        // Change language
+        function changeLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+            
+            // Update text content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+            
+            // Update select options
+            document.querySelectorAll('select#genre option').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            
+            document.querySelectorAll('select#length option').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            
+            document.querySelectorAll('select#tone option').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            
+            // Save preference
+            localStorage.setItem('aiStoryLang', lang);
+        }
+
+        // Load saved language preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('aiStoryLang') || 'en';
+            document.getElementById('langSelect').value = savedLang;
+            changeLanguage(savedLang);
+        });
+
+        // Simulated AI generation (replace with actual API call)
+        async function generateStory() {
+            const prompt = document.getElementById('prompt').value;
+            const lang = localStorage.getItem('aiStoryLang') || 'en';
+            const t = translations[lang];
+            
+            if (!prompt.trim()) {
+                alert(t.alertPrompt);
+                return;
+            }
+            
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            const output = document.getElementById('storyOutput');
+            
+            loading.classList.add('show');
+            result.classList.remove('show');
+            
+            // Simulate API delay
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            output.textContent = t.demoStory;
+            loading.classList.remove('show');
+            result.classList.add('show');
+        }
+        
+        function copyStory() {
+            const lang = localStorage.getItem('aiStoryLang') || 'en';
+            const t = translations[lang];
+            const text = document.getElementById('storyOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.btn-copy');
+                btn.textContent = t.copied;
+                setTimeout(() => btn.textContent = t.copyBtn, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
